@@ -10,7 +10,7 @@ export default function Home(){
 );
 const checkuser=async()=>{
   const result=await getCurrentUser();
-  if (result.succes){
+  if (result.success){
     setUser(result.user)
   }
   setLoading(false)
@@ -32,8 +32,14 @@ return(
       <p>Email: {user.email}</p>
       <p>User ID: {user.id}</p>
       <button onClick={handleLogout} style={{width:'100%', padding:'10px', backgroundColor: loading ? '#ccc':'#0070f3', color:'white'}}>
+
         Logout
+
       </button>
+      <div style={{marginTop: '20px'}}>
+        <a href="/posts" style={{color: 'green'}}>View Posts</a>
+
+      </div>
     </div>
   ) : (
     <div>

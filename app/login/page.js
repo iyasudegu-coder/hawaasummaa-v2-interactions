@@ -17,7 +17,7 @@ export default function LoginPage() {
     setLoading(true);
 
     const result = await loginUser(email, password);
-    if (result.succes) {
+    if (result.success) {
       router.push('/');
     } else {
       setError(result.error);

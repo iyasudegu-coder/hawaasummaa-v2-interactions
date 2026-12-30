@@ -10,12 +10,12 @@ export async function registerUser(email, password, name) {
         );
         console.log("user created succesfulluy")
         await loginUser(email, password);
-        return {succes: true, userId: user.$id}
+        return {success: true, userId: user.$id}
 
     } catch (error) {
         console.log("registration error: ", error||error.message)
         return {
-            succes: false,
+            success: false,
             error:error.message||'registration failed.try different email'
         }
     } 
@@ -29,7 +29,7 @@ export async function loginUser(email, password) {
     const user =await account.get()
     console.log('login as', user.name, user.email)
     return {
-        succes: true, 
+        success: true, 
         user: {
             id: user.$id,
             email: user.email,
@@ -39,7 +39,7 @@ export async function loginUser(email, password) {
     }catch(error){
          console.log("login error: ", error||error.message)
         return {
-            succes: false,
+            success: false,
             error:error.message||'login failed.check email or password'
     }
     }
@@ -53,7 +53,7 @@ export async function logOutUser(){
        }
     }catch(error){
      return{
-        succes: false,
+        success: false,
         error: error.message
      }
     }
@@ -63,7 +63,7 @@ export async function getCurrentUser(){
        const user=await account.get();
        console.log('current user',user.email)
     return{
-        succes: true, 
+        success: true, 
         user: {
             id: user.$id,
             email: user.email,
@@ -73,7 +73,7 @@ export async function getCurrentUser(){
     }catch{
     console.log('No user loged in')
     return{
-        succes: false,
+        success: false,
         error: "no user loged in"
     }
     }

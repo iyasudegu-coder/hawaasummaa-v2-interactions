@@ -27,7 +27,7 @@ export default function RegisterPage(){
     }
     setLoading(true)
     const result=await registerUser (email, password, name)
-    if(result.succes){
+    if(result.success){
         setSucces(true);
         setTimeout(() => {
            router.push("/") ;
